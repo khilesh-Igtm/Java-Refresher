@@ -1,0 +1,40 @@
+CPU is the brain of the computer and inside CPU there is a core. A core is an
+individual processing unit within a CPU. Modern CPUs can have multiple cores,
+allowing them to perform multiple tasks simultanously.
+
+A quad-core processor has 4 cores, allowing it to perform 4 tasks simultanously. For
+instance, one core could handle your web broswer, another your music player , another
+a download manager, and another a background system update.
+
+A process is an istance of a program that is being executed. When a program runs, the
+operating system creates a process to manage its execution.
+When we open Microsoft word, it becomes a process in the operating system.
+
+A thread is the smallest unit of execution within a process. A process can have
+multiple threads, which share the same resources but can run independently.
+
+
+Multithreading refers to the abiluty to execute multuple threads within a single
+process concurrently.
+Multitasking refers to the ability of an operating system to execute multiple
+ tasks (processes) simultaneously.
+ Feature                   	Multitasking	                                                    Multithreading
+ Unit of execution	        Process	                                                            Thread
+ Memory	                    Separate memory per process	                                        Shared memory within a process
+ Context switching	        More expensive	                                                     Less expensive
+ Isolation	                 Processes are isolated	                                             Threads share data (less isolated)
+ Communication	            Inter-process communication (IPC)	                                       Easier via shared memory
+ Stability	                 More stable (one process crash doesn’t affect others)	               Less stable (crash in one thread can affect others)
+ Use case	                Running multiple applications	                                        Improving performance within an app
+
+
+Time Slicing-> it divides CPU times into small interval called time slices or quanta.
+The OS Scheduler allocates these time slices to different processes and threads, ensuring each
+gets a fair share of CPU time.
+
+COntext Switching -> is the process of saving the state of a currently running process or thread
+and loading the state of the next one to be executed. When a process or thread's time
+slice exprires , the OS scheduler performs a context switch to move the CPUs focus to
+another process or thread.
+
+Java supports multithreading through its java.lang.Thread class and the java.lang.Runnable interface.

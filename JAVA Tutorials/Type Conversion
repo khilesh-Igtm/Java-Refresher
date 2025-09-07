@@ -1,0 +1,53 @@
+🔹 Type Conversion kya hai?
+
+Jab tu ek data type ka value ko dusre data type me convert karta hai, use Type Conversion bolte hain.
+Java me do tarike hote hain:
+Implicit Conversion (Type Casting) → automatically hota hai.
+Explicit Conversion (Type Casting) → programmer ko forcefully karna padta hai.
+
+
+1️⃣ Implicit Conversion (Type Casting / Type Promotion / Widening)
+JVM khud hi convert kar deta hai agar chhoti size ka type badi size me fit ho jata hai safely.
+Isko widening conversion bhi bolte hain.
+Data loss nahi hota.
+
+📌 Example:
+
+public class ImplicitExample {
+    public static void main(String[] args) {
+        int a = 10;
+        double b = a;  // int automatically double ban gaya
+        System.out.println(b);  // Output: 10.0
+    }
+}
+👉 int (4 bytes) → double (8 bytes) safe hai, isliye Java automatically kar deta hai.
+
+
+2️⃣ Explicit Conversion (Type Casting / Narrowing)
+Jab tu badi size ke type ko chhoti size me convert karega, toh data loss ho sakta hai.
+Java isko automatic nahi karta, tujhse cast lagwana padta hai.
+Isko narrowing conversion bolte hain.
+
+📌 Example:
+
+public class ExplicitExample {
+    public static void main(String[] args) {
+        double x = 10.75;
+        int y = (int) x;  // explicit cast
+        System.out.println(y);  // Output: 10 (0.75 loss ho gaya)
+    }
+}
+
+
+👉 Yahan double (8 bytes) → int (4 bytes) me convert kiya, lekin fraction part loss ho gaya.
+
+
+Compound Assisgnment Operator me by default implicit casting karta hai.
+Example -> byte a = 10;
+a += 5;
+it will give no issue
+
+but this will give issue
+byte a = 10;
+a = a+ 5;
+//to fix do this instead a = (byte)(a+5);

@@ -1,0 +1,38 @@
+HashSet ek Collection hai jo unique elements store karta hai.
+Internally ek HashMap use karta hai (sirf keys hoti hain, values ek dummy Object hoti hai).
+Order maintain nahi karta (elements random lag sakte hain).
+👉 Simple line: No duplicates, No order guarantee.
+
+HashSet Internal working:
+
+Jab tu HashSet me element add karta hai →
+Pehle uska hashCode() nikala jata hai.
+HashCode ke basis pe ek bucket index decide hota hai.
+Fir us bucket me element place hota hai.
+Agar bucket me pehle se koi element hai (collision), toh equals() use karke check hota hai ki element same hai ya nahi.
+Same hai → Duplicate ignore kar dega.
+Different hai → Us bucket ke andar LinkedList/TreeNode banake store karega.
+
+Example:
+
+  HashSet<String> set = new HashSet<>();
+
+        set.add("Apple");
+        set.add("Banana");
+        set.add("Orange");
+        set.add("Apple"); // duplicate
+
+        System.out.println(set); // [Banana, Orange, Apple] (order random)
+        System.out.println(set.contains("Banana")); // true
+
+add() → O(1) (average), O(n) (worst, jab sab collision ek bucket me gaye).
+remove() → O(1) average.
+contains() → O(1) average.
+👉 Treeify hone ke baad worst case bhi O(log n).
+
+Important Note:
+
+Order maintain nahi hota (agar chahiye toh LinkedHashSet use karo).
+Sorting chahiye toh TreeSet use karo.
+Custom objects dalne ho toh hashCode() aur equals() override karna mandatory hai.
+

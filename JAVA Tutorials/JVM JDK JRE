@@ -1,0 +1,50 @@
+1️⃣ JVM (Java Virtual Machine)
+
+👉 JVM ek engine hai jo actually Java code ko chalata hai.
+
+Matlab: Tu ne jo Java code likha (.java file), wo pehle bytecode (.class file) me convert hota hai.
+
+Fir JVM aake bolta hai: "Ok bhai, tu worry mat kar, main ye bytecode ko machine-understandable instructions me convert kar dunga aur chalauga."
+
+JVM har platform (Windows, Mac, Linux) ke liye alag hoti hai. Isi wajah se bolte hai "Write once, run anywhere".
+
+📌 JVM ek tarah se translator + executor hai.
+
+Analogy:
+Soch JVM ek chef hai jo recipe (bytecode) ko uthata hai aur apni style me khana bana deta hai, chahe kitchen alag ho (Windows/Linux/Mac).
+
+2️⃣ JRE (Java Runtime Environment)
+
+👉 JRE wo environment hai jisme JVM ko chalne ke liye saara samaan milta hai.
+
+Isme JVM + libraries + classes hoti hain jo program ko run karne me help karti hain.
+
+Agar tu sirf Java programs ko run karna chahta hai (khud code likhna nahi), toh bas JRE install kar le, kaam ho jayega.
+
+📌 JRE = JVM + Required libraries/classes
+
+Analogy:
+Agar JVM chef hai, toh JRE pura kitchen hai — utensils, ingredients, stove, sab ready hai taaki chef (JVM) apna kaam kare.
+
+3️⃣ JDK (Java Development Kit)
+
+👉 JDK ek toolkit hai jo developers use karte hain code likhne aur banane ke liye.
+
+Isme JRE bhi hota hai (taaki run ho sake)
+
+Saath hi compiler (javac) aur aur bhi tools hote hain (debugger, java doc generator etc.) jo developer ko code likhne, compile karne aur run karne me help karte hain.
+
+Matlab: JDK ke bina tu code likh toh lega, par compile/run properly nahi kar paayega.
+
+📌 JDK = JRE + Development tools
+
+Analogy:
+Agar tu ek chef banna chahta hai (sirf khana khana nahi), toh tujhe kitchen (JRE) ke saath extra tools chahiye: recipe book, knife set, training manuals, etc. Ye sab JDK me milta hai.
+
+🔑 Ek line me difference yaad rakh:
+
+JVM → Execution engine (bytecode ko chalata hai).
+
+JRE → Runtime environment (JVM + libraries, program run karne ke liye).
+
+JDK → Developer’s toolkit (JRE + compiler + extra tools, program banane ke liye).

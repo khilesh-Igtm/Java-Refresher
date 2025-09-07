@@ -1,0 +1,41 @@
+String is immutable in Java. whichever method we use in string in java always returns
+a new string.
+
+
+String name = "Ankit";
+String name1 = "ankIt";
+
+System.out.println(name.equals(name1)); //return false
+System.out.println(name.equalsIgnoreCase(name1)); //return true
+
+
+String str1 = "remote";
+String str2 = "car";
+int i = str1.compareTo(str2);
+System.out.println(i);  //return 15
+// compareTo() method ka kaam
+Ye method lexicographical comparison karta hai (dictionary order jaisa).
+Return value:
+
+0 → dono Strings equal hain.
+
+> 0 → str1 bada hai str2 se.
+< 0 → str1 chhota hai str2 se.
+👉 Comparison character by character hota hai, aur ASCII (Unicode) values use hoti hain.
+🔹 Execution here
+str1 = "remote"
+str2 = "car"
+Step 1: Pehla character compare karo
+'r' (ASCII 114) vs 'c' (ASCII 99)
+Step 2: Kyunki 'r' > 'c', iska difference nikala jata hai:
+114 - 99 = 15
+
+Step 3: compareTo() yahin ruk jata hai (kyunki pehle hi mismatch mil gaya).
+🔹 Output : 15
+
+
+String name = "Anar";
+System.out.println(name.substring(2,5));
+System.out.println(name.subSequence(2,5));
+
+in java these both methods return the same thing.

@@ -1,0 +1,59 @@
+Heap Memory kya hai?
+
+Heap ek large pool of memory hai jo JVM allocate karta hai jab program run hota hai.
+
+Yahan pe objects aur non-primitive data types store hote hain.
+
+JVM ka Garbage Collector (GC) heap me unused objects ko clean karta hai.
+
+👉 Primitive values (int, char, etc.) → mostly stack me store hote hain.
+👉 Objects (String, Arrays, custom class objects) → heap me store hote hain.
+
+🔹 Features of Heap Memory
+
+Shared across threads
+
+Saare threads ek hi heap share karte hain.
+
+Matlab agar ek thread object banata hai, dusra bhi use kar sakta hai.
+
+Slower than Stack
+
+Kyunki memory dynamically allocate hoti hai aur Garbage Collector manage karta hai.
+
+Garbage Collection
+
+Jo objects kisi reference se linked nahi hote (koi use nahi kar raha), JVM ka Garbage Collector unhe delete kar deta hai.
+
+🔹 Example
+class Student {
+    String name;
+    Student(String n) {
+        name = n;
+    }
+}
+
+public class HeapExample {
+    public static void main(String[] args) {
+        Student s1 = new Student("Khilesh");
+        Student s2 = new Student("Raj");
+    }
+}
+
+
+🔎 Memory me kya hoga?
+
+s1 aur s2 → stack me references store karenge. Na(Not) ki value
+
+"Khilesh" aur "Raj" wale Student objects → heap me store honge.
+
+String c = "Ram";
+String d = "Ram";
+System.out.println(c == d); // returns true
+not bcz value are same , but bcz both c and d pointing to same Ram which is present in
+string pool
+but for String a = new String("Ram");
+and String b = new String("Ram");
+a == b // return false bcz they compare the reference and they are stored in heap memory.
+
+

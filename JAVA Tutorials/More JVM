@@ -1,0 +1,66 @@
+JVM kaam kaise karta hai?
+
+JVM ke andar 2 main cheezein hoti hain:
+
+Interpreter
+
+JIT (Just-In-Time) Compiler
+
+1️⃣ Interpreter ka role (line by line ka matlab)
+
+Jab tu Java code likhta hai aur compile karta hai → wo bytecode me badal jata hai (.class file).
+
+Interpreter ye bytecode uthata hai aur ek-ek instruction ko padhta hai aur turant execute kar deta hai.
+
+👉 "Line by line" ka matlab ye hai ki:
+
+Bytecode ek series of instructions hoti hai (har ek ek line jaisa soch le).
+
+Interpreter unhe ek-ek karke padhkar native machine code me translate karta hai aur chalata hai.
+
+⚡ Example soch:
+Bytecode instructions kuch aise ho sakte hain:
+
+iload_1    // load variable 1
+iload_2    // load variable 2
+iadd       // add them
+istore_3   // store result in variable 3
+
+
+Interpreter karega:
+
+Pehle line padho → machine ko bolo "ye variable load karo"
+
+Phir agla line → "dusra variable load karo"
+
+Phir agla line → "dono ko add karo"
+
+Aise hi ek-ek instruction turant translate aur execute hote jate hain.
+
+Yehi "line by line execution" ka matlab hai.
+
+2️⃣ Problem with only interpreter
+
+Sirf interpreter hota toh program slow chalta, kyunki baar-baar same bytecode line by line translate karna padta.
+
+3️⃣ JIT Compiler ka entry (speed boost 🚀)
+
+JVM smart hai → usne bola:
+
+"Bhai bar-bar wahi bytecode ko line by line translate karna pagalpan hai."
+
+Isliye JVM ke paas ek JIT Compiler hota hai jo frequently used code (hot code) ko poore block ke saath native machine code me compile karke cache kar deta hai.
+
+Matlab baad me usko line by line translate karne ki zarurat hi nahi.
+
+🔑 Final Summary (kabhi bhoolna nahi)
+
+Interpreter = ek-ek instruction read karo aur turant chalado (line by line).
+
+JIT Compiler = frequently used code ko ek saath machine code me badal ke store kar do → taaki next time directly machine code chale (fast).
+
+💡 Simple analogy:
+
+Interpreter = ek translator jo conference me baith kar turant line by line translate karta hai.
+
+JIT = translator ne dekha ki same speech bar-bar repeat ho rahi hai → usne pura speech likh ke de diya, ab seedha padh lo (faster).

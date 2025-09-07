@@ -1,0 +1,183 @@
+making any variable as Private , means we are implementing Encapsulation.
+Class is a blue print of an object.
+
+class Car {
+    String color;        // property (data member / attribute)
+    int speed;           // property
+
+    void drive() {       // method (behavior)
+        System.out.println("Car is driving...");
+    }
+}
+
+
+Object ek instance of class hota hai. Matlab jab tu class ka use karke ek real copy banata hai, usko object bolte hain.
+
+public class Main {
+    public static void main(String[] args) {
+        Car c1 = new Car();  // object 1
+        c1.color = "Red";
+        c1.speed = 120;
+
+        Car c2 = new Car();  // object 2
+        c2.color = "Blue";
+        c2.speed = 150;
+
+        System.out.println(c1.color); // Red
+        c1.drive(); // Car is driving...
+    }
+}
+
+
+OOPS are  paradigm that uses "objects" to model real-world entities, focusing on concepts like inheritance,
+ encapsulation, polymorphism, and abstraction
+
+ 1) Encapsulation: Bundling of data and methods into a single unit.Encapsulation (Data ko wrap karna)
+   Class ke andar data (variables) + methods (functions) ko ek jagah wrap karna.
+   Data ko private karke aur getters/setters se access dena.
+
+class Student {
+    private String name;
+    public void setName(String n) { name = n; }
+    public String getName() { return name; }
+}
+
+
+ 2) Inheritance (Properties ko reuse karna)
+    Ek class dusri class ki properties inherit kar sakti hai.
+     extends keyword use hota hai.
+
+     class Animal {
+         void eat() { System.out.println("eating..."); }
+     }
+
+     class Dog extends Animal {
+         void bark() { System.out.println("barking..."); }
+     }
+
+    a) Single Inheritance -> Ek class ek hi parent se inherit karti hai.
+    b) Multilevel Inheritance -> Ek chain banti hai — parent → child → grandchild.
+    c) Hierarchical Inheritance -> Ek parent ke multiple children.
+    d) Multiple Inheritance -> Java classes mein multiple inheritance allowed nahi (ambiguity ke wajah se: diamond problem). Lekin interfaces ke through possible hai.
+
+    Example => interface Walk {
+                   void walk();
+               }
+
+               interface Swim {
+                   void swim();
+               }
+
+               class Amphibian implements Walk, Swim {
+                   public void walk() { System.out.println("Walking on land..."); }
+                   public void swim() { System.out.println("Swimming in water..."); }
+               }
+
+               public class Main {
+                   public static void main(String[] args) {
+                       Amphibian a = new Amphibian();
+                       a.walk();
+                       a.swim();
+                   }
+               }
+
+
+
+
+
+
+
+
+
+
+ 3) Polymorphism (Many forms)
+    Same function ka multiple behavior.
+    Do types hote hain:
+    Compile-time (Method Overloading)
+    // Overloading
+    //Jab ek hi class ke andar ek hi method ka naam same hota hai, lekin parameters (number/type/sequence) different hote hain, use method overloading kehte hain.
+    //Happens within the same class.
+    class MathOp {
+        int add(int a, int b) { return a + b; }
+        double add(double a, double b) { return a + b; }
+    }
+
+    Run-time (Method Overriding)
+    // Overriding
+    //Jab child class (subclass) ek method ko redefine karti hai jo parent class (superclass) mein pehle se defined hai, use overriding kehte hain.
+    //Only happens in inheritance (parent-child relationship).
+    class Animal {
+        void sound() { System.out.println("Some sound"); }
+    }
+    class Dog extends Animal {
+        void sound() { System.out.println("Bark"); }
+    }
+
+
+    Example: Animal dog = new Dog();
+    dog.sound(); //output-> Bark
+
+    Explanation: Method overriding + polymorphism = runtime method binding.
+    Even though the reference type is Animal, the object is of type Dog.
+    Java uses runtime polymorphism (dynamic method dispatch) to determine which version of the method to call.
+    Since Dog overrides the sound() method, the overridden method in Dog is called at runtime.
+
+
+    //left side is Parent , right is child , we are creating object of child class(i.e DOg)
+    by taking the reference of Parent class(i.e Animal)
+
+ 4) Abstraction (Hiding implementation)
+    Sirf essential details show karna, baki implementation chhupana.
+   abstract class ya interface use karke achieve karte hain.
+
+   class with abstract keyword , we can't make object of it.
+
+
+public static void main(String[] args){
+int x =10;
+System.out.println(mulitplyby10(x));
+System.out.println(x);
+}
+
+public static int muliplyby10(int x){
+return x*10;
+}
+
+output: 100
+10
+bcz multiplyby10(x) will send the copy of x not the original x, so in main method
+the value of x remains 10.
+
+
+//Another Task
+public static void main(String[] args){
+Cat a = new Cat();
+a.name = "oggy";
+makeCatBig(a);
+System.out.println(a.name);
+}
+
+public static void makeCatBig(Cat cat){
+cat.name = cat.name.toUpperCase();
+}
+
+Output: OGGY
+
+//multiple varible args
+// we can do int... a or int ...a for having var args
+System.out.println(sum(1,9));
+
+public static int sum(int.. a){
+int sum =0;
+for(int i : a){
+sum+= i;
+}
+return sum;
+}
+
+
+Protected Access Modifier-> jiske aage laga hoga class A, us cheez ko wahi class access kar payegi
+jo A class ko extend kari hai. but different package me nahi hona chahiye.
+Private -> means same class ke methods/variable ko hi access kar paegi
+Public -> access from any class
+& default -> if none of them then default it set

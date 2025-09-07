@@ -1,0 +1,60 @@
+Code -> class Test{
+public static void main(String[] args){
+System.out.println("Hello world");
+}
+}
+
+
+class Test { ... }
+
+class → Ye keyword Java me ek blueprint banata hai. Matlab ek logical box jisme variables, methods, aur logic hoga.
+
+Test → Ye tumhari class ka naam hai. Convention: pehla letter capital hota hai. (Ye naam hi compiled file ka naam banega → Test.class)
+
+💡 Soch lo ek ghar (class) jisme alag-alag rooms (methods/variables) hote hain.
+
+🔹 public static void main(String[] args) { ... }
+
+Ye main method hai → program ka entry point. JVM yehi se execution start karta hai. Ab iska breakdown:
+
+public
+
+Access modifier hai. Matlab ye method sab jagah se accessible hai.
+
+JVM ko class ke andar ghuskar ye method call karna padta hai, isiliye public rakha jata hai.
+
+static
+
+Matlab is method ko call karne ke liye class ka object banane ki zarurat nahi hai.
+
+JVM sidha Test.main(...) call kar deta hai bina object banaye.
+
+void
+
+Return type hai. Matlab ye method kuch bhi return nahi karega. Bas execute karega aur khatam.
+
+main
+
+Method ka naam. JVM specifically isi method ko dhundta hai program start karne ke liye.
+
+String[] args
+
+Ye ek array of Strings hai → command-line arguments ko store karta hai.
+
+Agar tu program ko chalate waqt extra inputs de (java Test Hello Hi), toh "Hello" aur "Hi" yahan store ho jayenge.
+
+🔹 System.out.println("Hello world!");
+
+System
+
+Ye ek predefined class hai Java ke java.lang package me.
+
+out
+
+Ye ek static object hai System class ke andar → jo console (screen) ke output stream ko represent karta hai.
+
+println(...)
+
+Ye ek method hai jo jo bhi argument tu deta hai usko console pe print karta hai aur line change kar deta hai.
+
+Agar tu print(...) use karega, to line change nahi hoga.

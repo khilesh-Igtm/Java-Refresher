@@ -1,0 +1,40 @@
+Definition → HashMap ek key-value pair based data structure hai.
+Key unique hoti hai ✅ (duplicate key allow nahi).
+Value duplicate ho sakti hai ❌ (multiple keys same value point kar sakti hain).
+Internally, ye hashing technique use karta hai.
+
+Example:
+
+HashMap<Integer, String> map = new HashMap<>();
+
+        // Add elements
+        map.put(1, "Apple");
+        map.put(2, "Banana");
+        map.put(3, "Mango");
+
+        System.out.println(map); // {1=Apple, 2=Banana, 3=Mango}
+
+        // Access by key
+        System.out.println(map.get(2)); // Banana
+
+        // Check existence
+        System.out.println(map.containsKey(3)); // true
+        System.out.println(map.containsValue("Apple")); // true
+
+        // Remove
+        map.remove(1);
+        System.out.println(map); // {2=Banana, 3=Mango}
+
+        // Iterate
+        for (Map.Entry<Integer, String> e : map.entrySet()) {
+            System.out.println(e.getKey() + " -> " + e.getValue());
+        }
+
+
+Internals
+
+HashMap internally array + linked list (or tree) ka use karta hai.
+Jab put(key, value) hota hai:
+Key ka hashCode() calculate hota hai.
+Usse ek bucket (index) decide hota hai.
+Value us bucket me rakhi jaati hai.

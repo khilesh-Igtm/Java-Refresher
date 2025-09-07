@@ -1,0 +1,62 @@
+🔹 Wrapper Class kya hai?
+
+Primitive types (int, char, boolean, etc.) objects nahi hote. Lekin Java ek object-oriented language hai, aur kai baar hume
+objects ke sath hi kaam karna padta hai (e.g., Collections framework: ArrayList, HashMap).
+
+👉 Isiliye Java har primitive data type ka ek wrapper class banata hai.
+Wrapper class basically primitive ko object me wrap kar deta hai.
+
+🔹 Primitive → Wrapper Classes mapping
+Primitive	Wrapper Class
+byte	Byte
+short	Short
+int	Integer
+long	Long
+float	Float
+double	Double
+char	Character
+boolean	Boolean
+
+
+🔹 Example
+public class WrapperExample {
+    public static void main(String[] args) {
+        int a = 10;              // primitive
+        Integer obj = a;         // autoboxing (primitive -> object)
+
+        int b = obj;             // unboxing (object -> primitive)
+
+        System.out.println("Primitive: " + a);
+        System.out.println("Wrapper: " + obj);
+        System.out.println("Unboxed: " + b);
+    }
+}
+
+
+Output:
+
+Primitive: 10
+Wrapper: 10
+Unboxed: 10
+
+🔹 Important Concepts
+
+Autoboxing
+Primitive → Object automatically convert ho jata hai.
+int x = 5;
+Integer y = x; // autoboxing
+
+
+Unboxing
+Object → Primitive automatically convert ho jata hai.
+Integer obj = 10;
+int z = obj; // unboxing
+
+🔹 Real Life Use
+
+Collections: ArrayList<int> possible nahi hai, tu ArrayList<Integer> use karega.
+
+Utility methods: Wrapper classes me bohot saare built-in methods hote hain.
+
+int max = Integer.max(10, 20); // 20
+double pi = Double.parseDouble("3.14"); // String -> double

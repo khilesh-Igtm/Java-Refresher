@@ -1,0 +1,77 @@
+Queue ek linear data structure hai jo FIFO (First In, First Out) principle follow karta hai.
+👉 Matlab jo sabse pehle gaya, wahi sabse pehle niklega.
+Example: Ticket counter line → jo pehle aaya, usko pehle ticket milega.
+
+Queue ek interface hai (java.util.Queue).
+Iske popular implementations:
+LinkedList (basic queue)
+PriorityQueue (sorted order)
+ArrayDeque (double-ended queue, fast)
+
+Methods:
+
+add(e)	Element insert karta hai, agar jagah nahi toh exception
+offer(e)	Element insert karta hai, agar jagah nahi toh false return
+remove()	Front element nikalta hai, agar empty toh exception
+poll()	Front element nikalta hai, agar empty toh null
+element()	Front element dekhna bina remove kiye, empty toh exception
+peek()	Front element dekhna bina remove kiye, empty toh null
+
+👉 offer/poll/peek safer methods hain (exception nahi throw karte).
+
+ Queue<Integer> q = new LinkedList<>();
+
+        // Enqueue
+        q.offer(10);
+        q.offer(20);
+        q.offer(30);
+
+        // Peek
+        System.out.println("Front: " + q.peek()); // 10
+
+        // Dequeue
+        System.out.println("Removed: " + q.poll()); // 10
+
+        // Remaining
+        System.out.println("Queue: " + q); // [20, 30]
+
+
+
+Types of Queues:
+
+Simple Queue → FIFO (LinkedList).
+Circular Queue → End connect hota hai start se (space optimize).
+Priority Queue → Elements priority ke according niklenge, FIFO nahi.
+
+
+Deque (Double Ended Queue) → Dono ends se insert/remove.
+Implementation: ArrayDeque.
+
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+pq.offer(50);
+pq.offer(10);
+pq.offer(30);
+System.out.println(pq.poll()); // 10 (smallest first)
+
+Default me Java PriorityQueue ek Min-Heap hota hai → matlab smallest element pehle niklega.
+
+PriorityQueue internally ek binary heap hota hai (by default min-heap).
+Heap = ek binary tree jisme parent hamesha chhota (min-heap) ya bada (max-heap) hota hai.
+Isse insertion aur removal efficient hota hai (O(log n)).
+
+
+Agr max-heap banana ho too:
+Default PriorityQueue toh min-heap hai.
+Max-heap banane ke liye Comparator.reverseOrder() use karna padta hai:
+
+PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());
+pq.offer(50);
+pq.offer(10);
+pq.offer(30);
+
+System.out.println(pq.poll()); // 50 (largest first)
+offer() → O(log n) (heapify karna padta hai)
+poll() → O(log n)
+peek() → O(1)
+
+

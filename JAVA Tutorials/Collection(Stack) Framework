@@ -1,0 +1,46 @@
+Stack ek linear data structure hai jo LIFO (Last In, First Out) principle follow karta hai.
+
+Matlab jo sabse last me gaya, wahi sabse pehle niklega.
+👉 Jaise tash ke patte ka deck – jo card upar rakha, wahi pehle uthayenge.
+
+Java me Stack ek class hai jo Vector ko extend karti hai.
+Iska matlab: Stack = Vector + extra methods (push, pop, peek
+
+Example:  Stack<Integer> stack = new Stack<>();
+
+                 // Push elements
+                 stack.push(10);
+                 stack.push(20);
+                 stack.push(30);
+
+                 // Peek (top element dekhna bina hataye)
+                 System.out.println("Top element: " + stack.peek()); // 30
+
+                 // Pop (remove top)
+                 System.out.println("Popped: " + stack.pop()); // 30
+
+                 // Check if empty
+                 System.out.println("Is empty? " + stack.isEmpty()); //
+
+
+Internal Working:
+
+Stack internally ek Vector (Resizable Array) ke upar bana hai.
+Matlab, Stack ke andar bhi ArrayList jaisa resize hota hai.
+Lekin Stack operations specially restricted hain (only top se add/remove).
+
+Time Complexity:
+push → O(1) (amortized, resize hone par O(n))
+pop → O(1)
+peek → O(1)
+search → O(n)
+
+
+Java me Stack class ab thoda legacy maana jata hai (kyunki ye Vector pe based hai jo synchronized hai → performance hit).
+👉 Iske badle Deque (ArrayDeque) use karna prefer karte hain as stack:
+
+Deque<Integer> stack = new ArrayDeque<>();
+stack.push(10);
+stack.push(20);
+System.out.println(stack.pop());  // 20
+Modern replacement → ArrayDeque (faster, lightweight).

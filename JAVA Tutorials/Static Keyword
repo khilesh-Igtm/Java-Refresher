@@ -1,0 +1,20 @@
+The static keyword in Java is used for memory Management primarily.
+It can be applied to variables, methods, blocks, and nested classes.
+
+The main concept behind static is that it belongs to the class rather than instance of the class.
+Agar koi cheez static hai, toh wo class ki property hai, uske liye tumhe object banane ki zarurat nahi hai.
+
+
+Example: class Student {
+             static String schoolName = "ABC School";
+             String name;
+         }
+
+schoolName → static hai, sab students ke liye same hai → class-level property.
+name → non-static hai, har student ka alag hoga → object-level property.
+
+this and super cannot be used in static context.
+
+static is used for one time setup.
+
+final keyword in java is similar to const keyword in javascript.

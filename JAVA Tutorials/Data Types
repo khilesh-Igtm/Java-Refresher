@@ -1,0 +1,54 @@
+🔹 1. Primitive Data Types
+
+Primitive ka matlab → basic building blocks. Ye directly memory me ek fixed size ka block reserve karte hain, aur bas ek value rakhte hain.
+
+Java me total 8 primitive data types hote hain:
+
+Type	Size	Range / Use Case
+byte	1 byte	-128 to 127 (small numbers, memory save)
+short	2 bytes	-32,768 to 32,767
+int	    4 bytes	-2^31 to 2^31-1 (most common for integers)
+long	8 bytes	bada integer (ex: phone number, population)
+float	4 bytes	decimal numbers with 6–7 digits precision
+double	8 bytes	decimal numbers with 15–16 digits precision
+char	2 bytes	ek single character ('a', 'B', '#')
+boolean	1 bit (JVM dependent)	true/false
+
+💡 Example:
+
+int age = 22;
+double pi = 3.14159;
+char grade = 'A';
+boolean isJavaFun = true;
+
+
+👉 Primitive types hamesha value ko directly store karte hain (stack memory me).
+
+🔹 2. Non-Primitive Data Types
+
+Non-primitive ka matlab → objects / reference types. Ye directly value store nahi karte, balki memory location (reference) store
+karte hain jaha value pada hai (heap memory me).
+
+Common non-primitive data types:
+
+String → "Hello" (actually ek class hai)
+
+Arrays → int[] arr = {1,2,3};
+
+Classes → apni banayi hui jaise class Student {}
+
+Interfaces
+
+Objects (jo bhi tu class se banata hai)
+
+💡 Example:
+
+String name = "Khilesh";   // String ek object hai
+int[] numbers = {1, 2, 3}; // Array object
+
+
+👉 Non-primitives flexible hote hain:
+
+Size fixed nahi hota (String, Array me grow/modify ho sakta hai indirectly).
+
+Methods ke sath aate hain (e.g., name.length(), name.toUpperCase(
